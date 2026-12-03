@@ -6,7 +6,9 @@ import Chart from "chart.js/auto";
 import { format } from "date-fns";
 import { nb } from "date-fns/locale";
 // Standard strømområde
-let selectedRegion = "NO5";
+// Henter lagret strømområde
+let selectedRegion =
+    localStorage.getItem("oygardenRegion") || "NO5";
 // Henter dagens dato
 const today = format(new Date(), "EEEE d. MMMM yyyy", {
     locale: nb
@@ -642,10 +644,19 @@ setInterval(updateSmartCharging, 60000);
 
 // Bytter strømområde
 const regionSelect = document.querySelector("#region-select");
+// Gjenoppretter lagret strømområde
+regionSelect.value = selectedRegion;
+// Oppdaterer overskrifter ved oppstart
+document.querySelector("#region-title").textContent =
+    `🔋 Strømpris – ${selectedRegion}`;
 
+document.querySelector("#chart-region-title").textContent =
+    `⚡ Dagens strømpriser – ${selectedRegion}`;
 regionSelect.addEventListener("change", () => {
 
     selectedRegion = regionSelect.value;
+    localStorage.setItem("oygardenRegion", selectedRegion);
+
 resetEnergyData();
     // Oppdaterer energidata for valgt strømområde
     resetEnergyData();
