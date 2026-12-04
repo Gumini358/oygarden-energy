@@ -1,6 +1,12 @@
 
 # ⚡ ØYGARDEN ENERGY
 
+## Live demo
+
+[Åpne ØYGARDEN ENERGY](https://gumini358.github.io/oygarden-energy/)
+
+Applikasjonen er publisert med GitHub Pages.
+
 ## Om prosjektet
 
 ØYGARDEN ENERGY er en responsiv webapplikasjon
@@ -22,6 +28,9 @@ hos Kodehode / Jobloop.
 - Håndtering av API-feil
 - Midlertidig lagring av API-data
 - Responsivt design
+- Lagring av valgt strømområde med localStorage
+- Visning av tidspunkt for siste oppdatering av strømpris
+- Egen favicon for applikasjonen
 
 ## Teknologier
 
@@ -60,6 +69,18 @@ npm run preview
 ```
 
 ## Datakilde
+
+## CI/CD og publisering
+
+Prosjektet bruker GitHub Actions til automatisk
+bygging og publisering.
+
+- CI: Automatisk bygging og kontroll av prosjektet.
+- CD: Automatisk publisering til GitHub Pages.
+
+Arbeidsflyten starter automatisk ved push til main-branchen.
+
+Konfigurasjonen ligger i `.github/workflows/deploy.yml`.
 
 [Hvakosterstrommen.no](https://www.hvakosterstrommen.no/)
 
