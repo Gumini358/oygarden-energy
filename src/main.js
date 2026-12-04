@@ -77,6 +77,7 @@ document.querySelector("#app").innerHTML = `
     <h3 id="region-title">🔋 Strømpris – NO5</h3>
     <h2 id="current-price">Laster...</h2>
     <small id="price-status">Henter strømpris</small>
+    <small id="last-updated">Sist oppdatert: –</small>
 </article>
 
         </section>
@@ -387,6 +388,9 @@ if (autoPrice.checked) {
             `${price.toFixed(2).replace(".", ",")} kr/kWh`;
 
         statusElement.textContent = "✓ Oppdatert fra strømpris-API";
+// Viser tidspunkt for siste oppdatering
+document.querySelector("#last-updated").textContent =
+    `Sist oppdatert: ${format(new Date(), "HH:mm:ss")}`;
 
     } catch (error) {
         if (requestedRegion !== selectedRegion) {
@@ -395,6 +399,10 @@ if (autoPrice.checked) {
 
         priceElement.textContent = "Ikke tilgjengelig";
         statusElement.textContent = "Kunne ikke hente strømpris";
+
+        // Nullstiller tidspunkt ved API-feil
+        document.querySelector("#last-updated").textContent =
+        "Sist oppdatert: –";
 
 // Fjerner utilgjengelig automatisk strømpris
 if (document.querySelector("#auto-price").checked) {
@@ -713,7 +721,8 @@ function resetEnergyData() {
 
     document.querySelector("#current-price").textContent = "Laster...";
     document.querySelector("#price-status").textContent = "Henter strømpris...";
-
+    // Nullstiller tidspunkt for siste oppdatering
+    document.querySelector("#last-updated").textContent = "Sist oppdatert: –";
     document.querySelector("#lowest-price").textContent = "--";
     document.querySelector("#average-price").textContent = "--";
     document.querySelector("#highest-price").textContent = "--";
