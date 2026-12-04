@@ -68,8 +68,6 @@ Test produksjonsversjonen:
 npm run preview
 ```
 
-## Datakilde
-
 ## CI/CD og publisering
 
 Prosjektet bruker GitHub Actions til automatisk
@@ -81,6 +79,8 @@ bygging og publisering.
 Arbeidsflyten starter automatisk ved push til main-branchen.
 
 Konfigurasjonen ligger i `.github/workflows/deploy.yml`.
+
+## Datakilde
 
 [Hvakosterstrommen.no](https://www.hvakosterstrommen.no/)
 
