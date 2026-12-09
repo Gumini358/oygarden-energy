@@ -97,8 +97,9 @@ body {
     margin-bottom: 20px;
 }
 
-.energy-card h2 {
+.energy-card .energy-value {
     font-size: 28px;
+    font-weight: bold;
     color: var(--primary);
 }
 
@@ -167,7 +168,7 @@ footer p {
     margin-bottom: 10px;
 }
 
-.chart-card p {
+.chart-card > p {
     color: var(--muted);
     margin-bottom: 25px;
 }
@@ -308,7 +309,7 @@ footer p {
     margin-bottom: 12px;
 }
 
-.price-grid .energy-card h2 {
+.price-grid .energy-card .energy-value {
     font-size: 24px;
 }
 
@@ -417,9 +418,10 @@ footer p {
     margin-bottom: 12px;
 }
 
-.smart-grid h2 {
+.smart-grid .energy-value {
     color: var(--primary);
     font-size: 25px;
+    font-weight: bold;
 }
 
 #smart-current-price {
